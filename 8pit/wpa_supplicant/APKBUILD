@@ -2,12 +2,13 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=wpa_supplicant
 pkgver=2.11
-pkgrel=5
+pkgrel=8
 pkgdesc="utility providing key negotiation for WPA wireless networks"
 url="https://w1.fi/wpa_supplicant/"
 arch="all"
 options="!check" # has no tests
 license="BSD-3-Clause"
+install="$pkgname.pre-install $pkgname.pre-upgrade"
 subpackages="$pkgname-doc $pkgname-openrc"
 makedepends="linux-headers openssl-dev>3 dbus-dev libnl3-dev"
 provides="nm-wifi-backend"
@@ -100,8 +101,8 @@ package() {
 
 sha512sums="
 9a0a3a9d6fa2235903c40aa57b5955f0c9dd1dccfd0e3825a3b6f92b3e32db8d464b3ea0aef3285ba3ee109e7b190560cedd744902e954f0003cdba543e277b2  wpa_supplicant-2.11.tar.gz
-f822b22dd86343ac79c6eb6ca8b11ec46d246945c38f02a331ac5ed30d8e86b00bf1b048030d669c3b5e89cd989f4aab5ec382377bbd54e8ce570bdc59d5d63a  wpa_supplicant.initd
-2e173313df992b89f3fd57b63e846f82afbdbc27db01b862289e26f5e6c4d0b5a14371b582ef827e45f0063830c644d444911574e0aaeb16c24e95b5fa808d6e  wpa_supplicant.confd
+0ddd2e5b7606a4fe75ea6e249190d07acfd1c36eac2ebab41e8e03597a774206c0aab94039cb298b2298d9c842ae3167e7b206a92e19433e9a5fb408ae32759b  wpa_supplicant.initd
+1d3f64390bed0a834bf2ec52ca116b103e7d7c82c04d95c15d84fd1cef93a375a46baf6f66070965586d2af15ed908ee6662a4078e26765164ec858e37fb7f59  wpa_supplicant.confd
 c3db077fa78dd296d90d07626cb4e684f87618a77ffd51c1ae04b47be7bc0db1e9a3e0f7442acef21c081f6bb782f150cbbd3d0bf245d6ab43f19da3899b53b9  wpa_cli.confd
 f4b9c86530a2b10cd50e6014c9bee1d143714ab9f86bf29119dcd2c86dec5239c356518a36147d6418e4eb31aa4a7df3e5c86647779d2b4626bffcfe6685f362  wpa_cli.initd
 fb328872087268056b035802f71df2f7af8d11699822fe68611201a07dc693c4fdb8c50dd4fd509ed6db4cca89f6003ce3303770951686a35633977f466f4fb5  0001-nl80211-add-extra-ies-only-if-allowed-by-driver.patch
